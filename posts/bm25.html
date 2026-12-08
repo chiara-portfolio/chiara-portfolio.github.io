@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing BM25 from scratch</title>
+<meta name="claude:search" content="A blog post explaining the BM25 search ranking formula, with a live demo where you type a question and see sample passages ranked with per-term scores. Baby blue and butter yellow article layout, like a technical blog or tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<style>.demo .ql{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.qrow{display:flex;gap:10px}.qrow input{flex:1;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.qrow input:focus{outline:3px solid #e0b93c;outline-offset:2px}
+.qrow button,.presets button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.presets button{border-width:1px;min-height:38px;font-weight:500}
+.presets button:hover,.qrow button:hover{background:var(--sun);color:#14304a}
+.toks{font-size:14px;color:var(--soft)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:10px}.res li{background:var(--card);border-radius:14px;padding:12px 16px;margin:0}.res li.low{opacity:.5}
+.rt{display:flex;justify-content:space-between;gap:12px}.sc{font:600 15px ui-monospace,Menlo,monospace;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:var(--sky);margin:6px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .3s}
+.res p{font-size:14px;margin:0;color:var(--soft)}.pt{display:block;font:13px ui-monospace,Menlo,monospace;margin-top:6px;color:var(--ink)}</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="top"><a href="../index.html#notes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f3cf62"/><circle cx="50" cy="50" r="42.5" fill="#fffaea"/><g fill="#f8dc80" stroke="#f8dc80" stroke-width="3.5" stroke-linejoin="round"><path d="M51.5 45.8L52.6 14.1A36 36 0 0 1 71.1 20.8Z"/><path d="M53.9 47.8L75.1 24.2A36 36 0 0 1 84.9 41.2Z"/><path d="M54.4 50.8L85.8 46.4A36 36 0 0 1 82.4 65.7Z"/><path d="M52.9 53.4L79.8 70.2A36 36 0 0 1 64.8 82.8Z"/><path d="M50.0 54.5L59.8 84.6A36 36 0 0 1 40.2 84.6Z"/><path d="M47.1 53.4L35.2 82.8A36 36 0 0 1 20.2 70.2Z"/><path d="M45.6 50.8L17.6 65.7A36 36 0 0 1 14.2 46.4Z"/><path d="M46.1 47.8L15.1 41.2A36 36 0 0 1 24.9 24.2Z"/><path d="M48.5 45.8L28.9 20.8A36 36 0 0 1 47.4 14.1Z"/></g><circle cx="50" cy="50" r="2.2" fill="#fffaea"/></svg>Chiara</a></div>
+<header class="head"><div class="in"><p class="meta">Write-up · évia · 5 min read</p><h1>Writing BM25 from scratch</h1><p class="dek">How search ranking works, how évia uses it to find sources, and a small demo you can type into.</p></div></header>
+<main class="body">
+<h2>The problem</h2>
+<p>évia has an assistant called Ask évia. It answers questions using only évia's own curated knowledge, and it cites every sentence. Before it can answer anything, it has to find the right passages. That is a search problem, and I solved it with BM25, written from scratch in about 170 lines of Python.</p>
+
+<h2>The formula</h2>
+<p>BM25 is the ranking function behind classic search engines such as Lucene and Elasticsearch. For a query <i>q</i> and a document <i>d</i>, it adds up a score for every query term <i>t</i>:</p>
+<pre><code>score(d, q) = Σ  IDF(t) · tf(t,d) · (k1 + 1)
+              t   ─────────────────────────────────────
+                  tf(t,d) + k1 · (1 − b + b · |d| / avgdl)
+
+IDF(t) = ln(1 + (N − n_t + 0.5) / (n_t + 0.5))</code></pre>
+<ul>
+  <li><strong>tf</strong> is how often the term appears in the document. More is better, but with diminishing returns, controlled by <code>k1</code>. I use 1.5.</li>
+  <li><strong>|d| / avgdl</strong> compares the document's length with the average, so long documents don't win just by being long. <code>b</code> sets how strong that penalty is. I use 0.75.</li>
+  <li><strong>IDF</strong> makes rare words count more than common ones. "Ashwagandha" tells you far more than "health".</li>
+</ul>
+
+<h2>Try it</h2>
+<p>This little demo runs the same algorithm in your browser, over six short sample passages written for this page. Type a question and watch the ranking change.</p>
+<figure class="fig demo">
+  <label for="q" class="ql">Your question</label>
+  <div class="qrow"><input id="q" type="text" value="can magnesium improve sleep" autocomplete="off"><button type="button" id="reset">Reset</button></div>
+  <div class="presets" id="presets"></div>
+  <p class="toks" id="toks"></p>
+  <ol class="res" id="res"></ol>
+  <figcaption>Sample passages, not évia's real knowledge base. Scores use k1 = 1.5 and b = 0.75; titles count twice, as in évia.</figcaption>
+</figure>
+
+<h2>The small details that matter</h2>
+<ul>
+  <li><strong>Tokenising.</strong> Text is lower-cased and split into words, and hyphenated words are kept whole as well as split, so "omega-3" matches both "omega-3" and "omega".</li>
+  <li><strong>Stop words.</strong> Words like "does", "the" and "should" are dropped, because nearly every question contains them.</li>
+  <li><strong>A tiny stemmer.</strong> A few suffix rules make "studies" match "study" and "plastics" match "plastic". It's deliberately small, so I can explain every match.</li>
+  <li><strong>Titles count twice.</strong> A passage titled "Magnesium" should beat one that mentions magnesium in passing.</li>
+  <li><strong>A minimum score.</strong> Results under 0.5 are dropped, so the assistant would rather say "I don't know" than cite something irrelevant.</li>
+</ul>
+
+<h2>Why not embeddings?</h2>
+<p>Embedding search is powerful, but for a first version BM25 had three advantages: every score can be explained term by term, it needs no external model or API key, and it works well on a small, carefully written corpus with precise vocabulary. Hybrid search, combining BM25 with embeddings and measuring it with recall@k and MRR, is on évia's roadmap.</p>
+<div class="callout"><strong>The takeaway:</strong> writing a classic algorithm yourself is the fastest way to understand what a library is really doing, and it makes the results explainable to the people who use them.</div>
+
+<h2>Further reading</h2>
+<ul class="src">
+  <li>Robertson S, Zaragoza H (2009). The probabilistic relevance framework: BM25 and beyond. <i>Foundations and Trends in Information Retrieval</i> 3(4).</li>
+</ul>
+
+<a class="back" href="../index.html#notes">← Back to all notes</a>
+</main>
+<script>
+{
+  const DOCS=[
+    {t:'Magnesium',x:'Magnesium is a mineral involved in muscle and nerve function. Small trials suggest it may shorten the time it takes to fall asleep, but the evidence is limited.'},
+    {t:'Melatonin',x:'Melatonin is a hormone that signals night to the body. Studies show a small improvement in sleep quality and in falling asleep.'},
+    {t:'Creatine',x:'Creatine is stored in muscle and supplies energy for short, intense effort. It is one of the most studied sports supplements for strength.'},
+    {t:'Ashwagandha',x:'Ashwagandha is a herb used for stress. Pooled studies show no clear effect on perceived stress.'},
+    {t:'Microplastics',x:'Heating food in plastic containers may release microplastics. Glass or ceramic is a practical alternative for microwaving.'},
+    {t:'Vitamin D',x:'Vitamin D helps the body absorb calcium. Supplements showed no clear effect on spine bone density in people without deficiency.'}
+  ];
+  const STOP=new Set('a an and are as at be by can do does for from has have how i if in is it its me my of on or should so that the their there these this to was what when which who why will with you your about any much many really work works good bad take taking'.split(' '));
+  const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))w=w.slice(0,-1);if(w.length>6&&w.endsWith('ing'))w=w.slice(0,-3);else if(w.length>5&&w.endsWith('ed'))w=w.slice(0,-2);if(w.length>5&&w.endsWith('e'))w=w.slice(0,-1);return w};
+  const tok=s=>{const out=[];for(const t of s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]){for(const p of t.includes('-')?[t,...t.split('-')]:[t])if(!STOP.has(p)&&p.length>1)out.push(stem(p))}return out};
+  const K1=1.5,B=.75;
+  const dt=DOCS.map(d=>tok(d.t+' '+d.t+' '+d.x));
+  const tf=dt.map(a=>a.reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{}));
+  const avg=dt.reduce((s,a)=>s+a.length,0)/dt.length;
+  const df={};dt.forEach(a=>new Set(a).forEach(w=>df[w]=(df[w]||0)+1));
+  const N=DOCS.length;const idf=w=>Math.log(1+(N-(df[w]||0)+.5)/((df[w]||0)+.5));
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const q=document.getElementById('q'),res=document.getElementById('res'),toks=document.getElementById('toks');
+  const draw=()=>{
+    const qt=tok(q.value);
+    toks.innerHTML=qt.length?'Terms after stop words and stemming: '+qt.map(t=>'<code>'+esc(t)+'</code>').join(' '):'No searchable terms yet. Try a word like sleep, stress or plastic.';
+    const sc=DOCS.map((d,i)=>{let tot=0;const parts=[];for(const t of qt){const f=tf[i][t]||0;if(!f)continue;const v=idf(t)*f*(K1+1)/(f+K1*(1-B+B*dt[i].length/avg));tot+=v;parts.push(t+' '+v.toFixed(2))}return{d,tot,parts}}).sort((a,b)=>b.tot-a.tot);
+    const max=Math.max(...sc.map(s=>s.tot),1);
+    res.innerHTML=sc.map(s=>`<li class="${s.tot<.5?'low':''}"><div class="rt"><b>${esc(s.d.t)}</b><span class="sc">${s.tot.toFixed(2)}</span></div><div class="meter"><i style="width:${(s.tot/max*100).toFixed(1)}%"></i></div><p>${esc(s.d.x)}</p>${s.parts.length?`<span class="pt">${s.parts.map(esc).join(' + ')}</span>`:''}</li>`).join('');
+  };
+  q.addEventListener('input',draw);
+  document.getElementById('reset').addEventListener('click',()=>{q.value='can magnesium improve sleep';draw()});
+  const pre=document.getElementById('presets');
+  for(const t of ['can magnesium improve sleep','is plastic safe in the microwave','strength supplements','stress']){const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{q.value=t;draw()});pre.appendChild(b)}
+  draw();
+}
+</script>
+
+</body>
+</html>

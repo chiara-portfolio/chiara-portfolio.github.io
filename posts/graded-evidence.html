@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I graded evidence instead of trusting averages</title>
+<meta name="claude:search" content="A blog post explaining how an app grades the certainty of health research using a GRADE-style rules engine, with collagen and skin elasticity as the worked example. It has a confidence interval graphic and a step-down certainty ladder. Baby blue and butter yellow article layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<style>.ci{padding:8px 4px}.axis{position:relative;height:22px;font-size:13px;color:var(--soft)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.track{position:relative;height:34px;margin:6px 0}.track i{position:absolute;top:50%}.zero{width:2px;height:34px;top:0!important;background:var(--soft)}
+.range{height:8px;margin-top:-4px;border-radius:4px;background:var(--ink)}.pt{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.lab{font-size:14px;font-weight:600}
+.steps{display:grid;gap:8px}.st{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);opacity:.55}
+.st.on{opacity:1}.st b{font-family:Sora,sans-serif}.st span{font-size:15px}.st.end{background:var(--sun);color:#14304a}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr);gap:2px}}</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="top"><a href="../index.html#notes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f3cf62"/><circle cx="50" cy="50" r="42.5" fill="#fffaea"/><g fill="#f8dc80" stroke="#f8dc80" stroke-width="3.5" stroke-linejoin="round"><path d="M51.5 45.8L52.6 14.1A36 36 0 0 1 71.1 20.8Z"/><path d="M53.9 47.8L75.1 24.2A36 36 0 0 1 84.9 41.2Z"/><path d="M54.4 50.8L85.8 46.4A36 36 0 0 1 82.4 65.7Z"/><path d="M52.9 53.4L79.8 70.2A36 36 0 0 1 64.8 82.8Z"/><path d="M50.0 54.5L59.8 84.6A36 36 0 0 1 40.2 84.6Z"/><path d="M47.1 53.4L35.2 82.8A36 36 0 0 1 20.2 70.2Z"/><path d="M45.6 50.8L17.6 65.7A36 36 0 0 1 14.2 46.4Z"/><path d="M46.1 47.8L15.1 41.2A36 36 0 0 1 24.9 24.2Z"/><path d="M48.5 45.8L28.9 20.8A36 36 0 0 1 47.4 14.1Z"/></g><circle cx="50" cy="50" r="2.2" fill="#fffaea"/></svg>Chiara</a></div>
+<header class="head"><div class="in"><p class="meta">Write-up · évia · 4 min read</p><h1>Why I graded evidence instead of trusting averages</h1><p class="dek">The collagen example: a positive pooled effect, and why certainty still drops to low.</p></div></header>
+<main class="body">
+<h2>A positive average is not the whole story</h2>
+<p>Collagen supplements are sold on the promise of better skin. And if you look up the numbers, the promise seems to hold: a 2023 meta-analysis in <i>Nutrients</i> pooled randomised controlled trials and found that collagen improved skin elasticity, with a standardised mean difference (SMD) of <strong>0.72</strong> and a 95% confidence interval of <strong>0.40 to 1.03</strong>.</p>
+<figure class="fig">
+  <div class="ci" aria-label="Pooled effect 0.72, confidence interval 0.40 to 1.03, on a scale from minus 0.5 to 1.5">
+    <div class="axis"><span style="left:25%">0 · no effect</span><span style="left:65%">0.8 · large</span></div>
+    <div class="track"><i class="zero" style="left:25%"></i><i class="range" style="left:45%;width:31.5%"></i><i class="pt" style="left:61%"></i></div>
+    <div class="lab" style="padding-left:45%">0.40 to 1.03, point estimate 0.72</div>
+  </div>
+  <figcaption>The pooled result for collagen and skin elasticity sits clearly above zero. On its own, it looks like a solid, moderate-to-large benefit.</figcaption>
+</figure>
+<p>An app could stop there and show a green tick. évia doesn't, because a pooled number only tells you what the included studies found on average. It doesn't tell you whether those studies were trustworthy.</p>
+
+<h2>How évia grades certainty</h2>
+<p>évia's evidence engine is adapted from GRADE, the framework Cochrane and the WHO use to rate how sure we can be about a body of research. GRADE is normally a set of human judgements. In évia I turned those judgements into explicit, testable rules, so every grade can be reproduced and explained.</p>
+<ol>
+  <li><strong>Pick a starting level.</strong> A meta-analysis of randomised trials starts at <em>high</em>. Observational studies start at <em>low</em>. Animal and lab studies are never pooled with human data.</li>
+  <li><strong>Downgrade</strong> one level for each serious concern: risk of bias, inconsistency between studies (I² of 50% or more), imprecision (fewer than 400 participants, or an interval compatible with no effect), indirect outcomes such as biomarkers, and publication bias (Egger's test, or more than 60% industry funding).</li>
+  <li><strong>Upgrade</strong> observational evidence only for a large effect or a dose-response gradient.</li>
+  <li><strong>Explain every step.</strong> Each change is written to a list of adjustments, so the app can show why a grade was given.</li>
+</ol>
+
+<h2>What happened to collagen</h2>
+<figure class="fig">
+  <div class="steps">
+    <div class="st on"><b>High</b><span>Starting level: a meta-analysis of randomised trials</span></div>
+    <div class="st on"><b>Moderate</b><span>−1 risk of bias: a later meta-analysis (Myung &amp; Park 2025, 23 trials) found that the high-quality trials showed no significant effect</span></div>
+    <div class="st on end"><b>Low</b><span>−1 publication bias: trials without industry funding showed no benefit, while industry-funded trials reported positive effects</span></div>
+    <div class="st"><b>Very low</b><span></span></div>
+  </div>
+  <figcaption>Two downgrades take collagen from high to low certainty, even though the pooled effect is positive.</figcaption>
+</figure>
+<p>So évia's evidence card says: <em>likely a moderate benefit, low certainty</em>, and it lists both papers so anyone can check. The card also says what remains unknown: the paper's I² wasn't reported in the extracted text, so évia says so rather than guessing.</p>
+
+<h2>Why this matters</h2>
+<p>A naive average rewards whoever publishes the most optimistic studies. Grading forces the question "how sure can we be?" to sit next to "what is the effect?". To check the engine is doing its job, I also test it on synthetic literature with a known true effect. In one simulated collagen scenario the true effect is small (SMD 0.20), but small industry-funded studies are programmed to overstate it, and a naive average reports 0.58. The engine can't remove that bias, but it spots the warning signs and lowers its certainty, which is exactly the behaviour I want.</p>
+<div class="callout"><strong>The takeaway:</strong> the most useful thing a health tool can do is be honest about uncertainty. A number without a certainty grade is only half an answer.</div>
+
+<h2>Sources</h2>
+<ul class="src">
+  <li>Pu SY et al. (2023). Effects of oral collagen for skin anti-aging: a systematic review and meta-analysis. <i>Nutrients</i> 15(9):2080. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10180699/">PMID 37432180</a></li>
+  <li>Myung SK, Park Y (2025). Effects of collagen supplements on skin aging: a systematic review and meta-analysis of randomized controlled trials. <i>The American Journal of Medicine</i>.</li>
+  <li>The GRADE approach, as used by Cochrane: <a href="https://www.gradeworkinggroup.org/">gradeworkinggroup.org</a></li>
+</ul>
+
+<a class="back" href="../index.html#notes">← Back to all notes</a>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiara · Technical Portfolio</title>
+<meta name="claude:search" content="A personal Computer Science portfolio website with a blog and vlog section. It features software projects with screenshots, flip cards and a short video tour, a playful mini terminal, live GitHub stats, a light and dark mode, a skills list, a CV download slot and contact links. Baby blue and butter yellow colours with a friendly rounded display font, like a personal homepage or developer portfolio.">
+<meta name="description" content="Chiara's Computer Science portfolio: projects, skills, notes and CV.">
+<meta property="og:title" content="Chiara · Computer Science portfolio">
+<meta property="og:description" content="Projects, skills, notes and CV, including évia: evidence-graded supplement intelligence.">
+<meta property="og:url" content="https://chiara-portfolio.github.io/">
+<meta property="og:image" content="https://chiara-portfolio.github.io/video/evia-tour-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23f3cf62%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2242.5%22%20fill%3D%22%23fffaea%22/%3E%3Cg%20fill%3D%22%23f8dc80%22%20stroke%3D%22%23f8dc80%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M51.5%2045.8L52.6%2014.1A36%2036%200%200%201%2071.1%2020.8Z%22/%3E%3Cpath%20d%3D%22M53.9%2047.8L75.1%2024.2A36%2036%200%200%201%2084.9%2041.2Z%22/%3E%3Cpath%20d%3D%22M54.4%2050.8L85.8%2046.4A36%2036%200%200%201%2082.4%2065.7Z%22/%3E%3Cpath%20d%3D%22M52.9%2053.4L79.8%2070.2A36%2036%200%200%201%2064.8%2082.8Z%22/%3E%3Cpath%20d%3D%22M50.0%2054.5L59.8%2084.6A36%2036%200%200%201%2040.2%2084.6Z%22/%3E%3Cpath%20d%3D%22M47.1%2053.4L35.2%2082.8A36%2036%200%200%201%2020.2%2070.2Z%22/%3E%3Cpath%20d%3D%22M45.6%2050.8L17.6%2065.7A36%2036%200%200%201%2014.2%2046.4Z%22/%3E%3Cpath%20d%3D%22M46.1%2047.8L15.1%2041.2A36%2036%200%200%201%2024.9%2024.2Z%22/%3E%3Cpath%20d%3D%22M48.5%2045.8L28.9%2020.8A36%2036%200%200%201%2047.4%2014.1Z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%222.2%22%20fill%3D%22%23fffaea%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and personal: warm, tidy, confident, made to be read by a recruiter or admissions tutor in a minute
+   IDEA a fresh project dossier: a baby blue sky with a butter yellow lemon slice, real app screens pinned in front of it
+   PICTURE the évia phone screens fanned beside a butter yellow lemon slice on a baby blue field
+   COLOUR baby blue ground #cfe6f7, deep ink blue #14304a, butter yellow #f9e39b, white cards; night is deep blue with the same yellow
+   TYPE Sora 800 for headings + Inter for text
+   LAYOUT laptop: name and intro left, phones right in one blue band; phone: name, phones, buttons stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1c2b);
+--sky:light-dark(#cfe6f7,#16304a);
+--sky2:light-dark(#e6f2fb,#132638);
+--sun:#f9e39b;
+--sun2:light-dark(#fff6d6,#2a2a1c);
+--ink:light-dark(#14304a,#eaf3fb);
+--soft:light-dark(#46617a,#a9c0d4);
+--line:light-dark(#d6e4ef,#2a425a);
+--card:light-dark(#ffffff,#18293b);
+--btn:light-dark(#14304a,#f9e39b);
+--btnInk:light-dark(#ffffff,#14304a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 20px/1 Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover,nav ul a:focus-visible{background:var(--sun);color:#14304a}
+nav ul{align-items:center}
+.mode{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:6px}
+.mode:hover{background:var(--sun);color:#14304a}
+.mode svg{width:20px;height:20px;fill:currentColor;grid-area:1/1}
+.mode .sunic{display:none}
+.is-dark .mode .sunic{display:block}.is-dark .mode .moon{display:none}
+/* hero */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;margin-bottom:18px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink);opacity:.85}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);transition:transform .15s}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #e0b93c;outline-offset:3px}
+.stage{position:relative;height:clamp(380px,46vw,560px)}
+.sun{position:absolute;width:34%;left:0;bottom:2%;z-index:4;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 0 rgba(20,48,74,.14));border-radius:50%}
+.sun svg{width:100%;height:auto;display:block}
+.sun:focus-visible{outline:3px solid #e0b93c;outline-offset:4px}
+.squeeze{animation:squeeze .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes squeeze{0%{transform:none}18%{transform:scale(1.18,.78)}36%{transform:scale(.9,1.12) rotate(60deg)}100%{transform:rotate(360deg)}}
+.logo.squeeze{animation:none}.logo.squeeze svg{animation:squeeze .9s cubic-bezier(.3,1.4,.5,1)}
+.bubble{position:absolute;left:24%;bottom:36%;z-index:5;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;white-space:nowrap}
+.bubble.on{opacity:1;transform:none}
+.clip{position:absolute;margin:0;width:min(58%,300px);background:#fff;border-radius:18px;padding:8px;box-shadow:0 14px 0 -6px rgba(20,48,74,.16);border:1px solid #e6dfe2}
+.clip img{border-radius:12px}
+.clip figcaption{font:600 13px/1 Inter,sans-serif;color:#14304a;padding:8px 4px 2px}
+.c1{right:0;top:2%;transform:rotate(3deg);z-index:3}
+.c2{right:2%;bottom:4%;width:min(50%,260px);transform:rotate(-3deg);z-index:3}
+.phone{position:absolute;width:clamp(150px,17vw,220px);aspect-ratio:430/932;border-radius:28px;background:#fff;border:7px solid light-dark(#14304a,#3a5f84);overflow:hidden;box-shadow:0 18px 0 -8px rgba(20,48,74,.18)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.p1{left:8%;top:14%;transform:rotate(-7deg)}
+.p2{left:12%;top:4%;z-index:2}
+.p3{right:6%;top:16%;transform:rotate(7deg)}
+@media(prefers-reduced-motion:no-preference){.p2{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}}
+.cloud{position:absolute;bottom:-40px;left:-5%;right:-5%;height:90px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.slot{border:2px dashed #e0b93c;background:var(--sun2);border-radius:18px;padding:18px 20px;color:var(--ink)}
+.slot b{display:block;font-family:Sora,sans-serif;margin-bottom:4px}
+.slot+.slot{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--sky2);border-radius:16px;padding:14px 16px}
+.fact span{display:block;font-size:13px;color:var(--soft)}
+.fact strong{font-family:Sora,sans-serif;font-size:18px}
+/* projects */
+.projects{background:var(--sky2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.feature h3{font-size:clamp(28px,3vw,36px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--soft);font-weight:500;margin-bottom:16px}
+.flip{display:grid;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:900px;margin:0 0 18px;transition:transform .2s}
+.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-radius:20px;padding:18px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+.face.front{background:var(--sky)}
+.face.back{background:var(--sun);color:#14304a;transform:rotateY(180deg)}
+.flip.on .front{transform:rotateY(-180deg)}
+.flip.on .back{transform:rotateY(0)}
+.flip:focus-visible{outline:3px solid #e0b93c;outline-offset:4px;border-radius:20px}
+.nums{display:flex;flex-wrap:wrap;gap:10px 28px}
+.nums span{font-size:14px;color:var(--soft)}
+.nums b{display:block;font:800 clamp(30px,3.4vw,40px)/1 Sora,sans-serif;color:var(--ink)}
+.hint{font-size:13px;font-weight:600;opacity:.75}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack i{font-style:normal;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--sun);color:#14304a}
+.eng{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}
+.eng th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
+.eng td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.eng td:first-child{font-weight:600;white-space:nowrap}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.shots{align-items:center}
+.shots figure{flex:0 0 min(86%,340px);margin:0;scroll-snap-align:start}
+.shots img{border-radius:18px;border:8px solid #fff;box-shadow:0 0 0 1px var(--line),0 10px 0 -4px color-mix(in srgb,var(--ink) 14%,transparent);width:100%;background:#fff}
+.shots figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.arrows{display:flex;gap:8px;justify-content:flex-end}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:hover{background:var(--sun);color:#14304a}
+.second{margin-top:22px}
+.second .face{flex-direction:row;align-items:center;gap:22px;border-radius:28px;padding:clamp(20px,3vw,32px);border:2px dashed #e0b93c;background:var(--sun2)}
+.second .face.back{background:var(--sun)}
+.ptxt{display:block;margin-top:8px}
+.second .num{font:800 clamp(48px,6vw,72px)/1 Sora,sans-serif;color:#e0b93c;flex:none}
+.second .back .num{color:#14304a}
+/* skills */
+.skills .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.sk{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card)}
+.sk h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:14px;height:14px;border-radius:4px;background:var(--sky);border:2px solid var(--ink)}
+.sk:nth-child(2n) h3 i{background:var(--sun)}
+.sk ul{margin:0;padding-left:18px}
+.sk li{margin-bottom:4px}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+/* notes */
+.notes{background:var(--sun2)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.post{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:var(--sky);display:grid;place-items:center;position:relative}
+.thumb.v::after{content:"";width:58px;height:58px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%2314304a'/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 6px 0 rgba(20,48,74,.15)}
+a.post{text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.post:hover{transform:translateY(-4px);box-shadow:0 10px 0 -4px color-mix(in srgb,var(--ink) 15%,transparent)}
+.more{font-weight:600;font-size:15px;margin-top:auto}
+.post .in{display:flex;flex-direction:column;flex:1}
+.thumb.ladder,.thumb.bm{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:20px 24px;color:#14304a}
+.thumb.ladder{background:var(--sky)}
+.lv{display:flex;gap:6px;width:100%}
+.lv i{flex:1;height:14px;border-radius:7px;background:#14304a}
+.lv i.x{background:color-mix(in srgb,#14304a 18%,transparent)}
+.lvl{font:800 26px/1 Sora,sans-serif;color:var(--ink)}
+.lvl b{color:#e0b93c}
+.dn{font-size:13px;font-weight:600;background:var(--sun);padding:4px 10px;border-radius:8px}
+.thumb.bm{background:var(--sun)}
+.fx{font:600 14px/1.3 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.bars{display:grid;gap:6px;width:100%}
+.bars i{display:block;height:14px;width:var(--w);border-radius:7px;background:#14304a}
+.bars i:nth-child(2){opacity:.6}.bars i:nth-child(3){opacity:.35}
+.vid{display:block;width:100%;aspect-ratio:16/9;background:var(--sky);object-fit:cover}
+.post .in{padding:18px 20px 22px}
+.kind{font-size:13px;font-weight:600;color:var(--soft)}
+.post h3{font-size:19px;margin:4px 0 8px}
+/* terminal */
+.term{padding-top:0}
+.term .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.term code{background:var(--sun);color:#14304a;padding:1px 6px;border-radius:6px}
+.gh{background:var(--sky2);border-radius:22px;padding:20px 22px}
+.gh h3{font-size:17px;margin-bottom:12px}
+.ghrow{display:flex;flex-wrap:wrap;gap:10px 26px}
+.ghrow span{font-size:13px;color:var(--soft)}
+.ghrow b{display:block;font:800 28px/1.1 Sora,sans-serif;color:var(--ink)}
+.ghnote{font-size:14px;color:var(--soft);margin:12px 0 0}
+.shell{background:#14304a;color:#eaf3fb;border-radius:22px;overflow:hidden;font:15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;box-shadow:0 14px 0 -6px color-mix(in srgb,#14304a 25%,transparent)}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#0f2538}
+.bar i{width:12px;height:12px;border-radius:50%;background:#f9e39b}.bar i:nth-child(2){background:#cfe6f7}.bar i:nth-child(3){background:#8fb8d8}
+.bar span{margin-left:10px;font-size:13px;color:#a9c0d4}
+.out{height:280px;overflow-y:auto;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .c{color:#f9e39b}.out .m{color:#a9c0d4}
+.out a{color:#cfe6f7}
+.line{display:flex;gap:10px;align-items:center;padding:4px 18px 12px}
+.line label{color:#f9e39b;font-weight:700}
+.line input{flex:1;background:transparent;border:0;color:#fff;font:16px ui-monospace,Menlo,Consolas,monospace;padding:10px 0;outline:none;caret-color:#f9e39b}
+.shell:focus-within{box-shadow:0 0 0 3px #e0b93c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.chips button{font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#14304a;background:#cfe6f7;border:0;border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.chips button:hover{background:#f9e39b}
+/* cv + contact */
+.cv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.paper{width:64px;height:82px;border-radius:8px;background:var(--sky2);border:2px solid var(--ink);position:relative}
+.paper::before{content:"";position:absolute;inset:14px 10px auto;height:30px;background:repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 9px);opacity:.35}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a,.links div{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;min-height:60px}
+.links a:hover{border-color:var(--ink);background:var(--sky2)}
+.links svg{width:26px;height:26px;flex:none;fill:currentColor}
+.links small{display:block;color:var(--soft);font-size:13px}
+.links .todo{border:2px dashed #e0b93c;background:var(--sun2)}
+footer{background:var(--sky);padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.term .wrap,.hero .wrap,.feature,.about .wrap,.cv .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:420px}.second .face{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.sun{width:46%;left:-4%}nav ul a{padding:10px 9px;font-size:14px}.stage{height:360px}.phone{width:138px;border-width:5px;border-radius:22px}.p2{left:14%}.clip{width:56%}.c2{width:48%}.bubble{left:10%;bottom:30%}.eng td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f3cf62"/><circle cx="50" cy="50" r="42.5" fill="#fffaea"/><g fill="#f8dc80" stroke="#f8dc80" stroke-width="3.5" stroke-linejoin="round"><path d="M51.5 45.8L52.6 14.1A36 36 0 0 1 71.1 20.8Z"/><path d="M53.9 47.8L75.1 24.2A36 36 0 0 1 84.9 41.2Z"/><path d="M54.4 50.8L85.8 46.4A36 36 0 0 1 82.4 65.7Z"/><path d="M52.9 53.4L79.8 70.2A36 36 0 0 1 64.8 82.8Z"/><path d="M50.0 54.5L59.8 84.6A36 36 0 0 1 40.2 84.6Z"/><path d="M47.1 53.4L35.2 82.8A36 36 0 0 1 20.2 70.2Z"/><path d="M45.6 50.8L17.6 65.7A36 36 0 0 1 14.2 46.4Z"/><path d="M46.1 47.8L15.1 41.2A36 36 0 0 1 24.9 24.2Z"/><path d="M48.5 45.8L28.9 20.8A36 36 0 0 1 47.4 14.1Z"/></g><circle cx="50" cy="50" r="2.2" fill="#fffaea"/></svg>Chiara</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#terminal">Terminal</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="mode" id="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sunic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Hi, I'm Chiara.</h1>
+      <p class="lead">I'm heading into Computer Science, and I build software. My projects turn messy real-world information into software people can trust, with the algorithms written by hand, tested and explained.</p>
+      <ul class="tags">
+        <li>Python</li><li>Algorithms</li><li>APIs</li><li>iOS prototyping</li><li>Testing</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn alt" href="#cv">Download my CV</a>
+      </div>
+    </div>
+    <div class="stage" aria-label="Screens from the évia app">
+      <button class="sun" id="lemon" type="button" aria-label="Squeeze the lemon"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f3cf62"/><circle cx="50" cy="50" r="42.5" fill="#fffaea"/><g fill="#f8dc80" stroke="#f8dc80" stroke-width="3.5" stroke-linejoin="round"><path d="M51.5 45.8L52.6 14.1A36 36 0 0 1 71.1 20.8Z"/><path d="M53.9 47.8L75.1 24.2A36 36 0 0 1 84.9 41.2Z"/><path d="M54.4 50.8L85.8 46.4A36 36 0 0 1 82.4 65.7Z"/><path d="M52.9 53.4L79.8 70.2A36 36 0 0 1 64.8 82.8Z"/><path d="M50.0 54.5L59.8 84.6A36 36 0 0 1 40.2 84.6Z"/><path d="M47.1 53.4L35.2 82.8A36 36 0 0 1 20.2 70.2Z"/><path d="M45.6 50.8L17.6 65.7A36 36 0 0 1 14.2 46.4Z"/><path d="M46.1 47.8L15.1 41.2A36 36 0 0 1 24.9 24.2Z"/><path d="M48.5 45.8L28.9 20.8A36 36 0 0 1 47.4 14.1Z"/></g><circle cx="50" cy="50" r="2.2" fill="#fffaea"/></svg></button>
+      <div class="phone p2"><img src="img/evia-phone-clean.webp" alt="évia supplement evidence library"></div>
+      <figure class="clip c1"><img src="img/evia-grade-crop.webp" alt="évia grading collagen and skin elasticity as low certainty"><figcaption>Graded evidence</figcaption></figure>
+      <figure class="clip c2"><img src="img/evia-ask-crop.webp" alt="Ask évia with suggested questions"><figcaption>Cited answers</figcaption></figure>
+      <span class="bubble" id="bubble" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="cloud" aria-hidden="true"></div>
+</header>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+      <p class="lead" style="margin-top:14px">I like problems where computer science meets everyday life, and I build my projects end to end, from the algorithms to the design.</p>
+      <div class="facts">
+        <div class="fact"><span>Field</span><strong>Computer Science</strong></div>
+        <div class="fact"><span>Looking for</span><strong>University place or role</strong></div>
+        <div class="fact"><span>Languages I code in</span><strong>Python, Swift, JavaScript</strong></div>
+      </div>
+    </div>
+    <div>
+      <div class="slot"><b>Short bio, to add</b>Two or three sentences in your own words: where you study or studied, what you are working towards and what you enjoy outside of code.</div>
+      <div class="slot"><b>Photo, to add (optional)</b>A friendly, well-lit headshot works best. Square, at least 600 pixels.</div>
+      <div class="slot"><b>Education and experience, to add</b>School or university, dates, and any jobs, internships, competitions or courses.</div>
+    </div>
+  </div>
+</section>
+
+<section class="projects band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Projects</h2><p class="lead" style="margin:10px 0 0">Things I've designed and built, end to end.</p></div>
+      <a class="btn alt" href="https://github.com/Cmmk155">All code on GitHub</a>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>évia.</h3>
+        <p class="sub">Evidence-graded supplement intelligence and everyday exposure awareness · prototype v0.1, 2026</p>
+        <button class="flip tilt" type="button" aria-label="Flip to see the tech stack">
+          <span class="face front"><span class="nums"><span><b>135</b>tests</span><span><b>6</b>engines</span><span><b>18</b>studies graded</span></span><span class="hint">Tap to see the stack ↻</span></span>
+          <span class="face back"><span class="stack"><i>Python 3.11+</i><i>FastAPI</i><i>NumPy · SciPy</i><i>SwiftUI</i><i>HTML · CSS · JS</i><i>pytest · ruff</i><i>GitHub Actions</i></span><span class="hint">Tap to flip back ↻</span></span>
+        </button>
+        <p>évia reads a supplement, food or cosmetic ingredient list, recognises the substances in it and explains what published research says, how strong that evidence is and what science can't yet tell us. It's a wellness education tool with a safety layer, not medical advice.</p>
+        <p>It isn't an LLM wrapper: the facts come from algorithms I wrote for the project, each with tests.</p>
+        <div class="scroll">
+        <table class="eng">
+          <thead><tr><th>Engine</th><th>The computer science inside</th></tr></thead>
+          <tbody>
+            <tr><td>Ingredient parser</td><td>Error-tolerant recursive-descent parser, linear time</td></tr>
+            <tr><td>Substance resolver</td><td>Trigram inverted index plus Levenshtein edit distance</td></tr>
+            <tr><td>Evidence engine</td><td>Random-effects meta-analysis (DerSimonian–Laird), I², Egger's test, GRADE-style rules</td></tr>
+            <tr><td>Exposure engine</td><td>Small interpreter for declarative JSON rules</td></tr>
+            <tr><td>Cited assistant</td><td>BM25 ranking from scratch, grounding validator, safety classifier</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin:0"><strong>135 tests</strong> run in CI on Python 3.11 to 3.13. Evidence for 10 supplements comes from 18 published meta-analyses, each linked by DOI or PMID.</p>
+      </div>
+      <div>
+        <div class="shots" id="shots" tabindex="0" aria-label="évia screenshots">
+          <figure><img src="img/evia-library-crop.webp" alt="Evidence library screen" loading="lazy"><figcaption>Evidence library</figcaption></figure>
+          <figure><img src="img/evia-grade-crop.webp" alt="Evidence card for collagen" loading="lazy"><figcaption>Graded evidence card</figcaption></figure>
+          <figure><img src="img/evia-decoder-crop.webp" alt="Ingredient decoder screen" loading="lazy"><figcaption>Ingredient decoder</figcaption></figure>
+          <figure><img src="img/evia-exposure-crop.webp" alt="Exposure analysis screen" loading="lazy"><figcaption>Exposure analysis</figcaption></figure>
+          <figure><img src="img/evia-ask-crop.webp" alt="Cited assistant screen" loading="lazy"><figcaption>Ask évia</figcaption></figure>
+        </div>
+        <div class="arrows"><button id="prev" aria-label="Previous screenshot">←</button><button id="next" aria-label="Next screenshot">→</button></div>
+      </div>
+    </article>
+
+    <button class="second flip tilt" type="button" aria-label="Flip the second project card">
+      <span class="face front"><span class="num">02</span><span><h3>Second project, to add</h3><span class="ptxt">Name, one-line summary, what you built it with, what was hard and how you solved it, plus a screenshot and its GitHub link.</span></span></span>
+      <span class="face back"><span class="num">02</span><span><h3>Its stack goes here</h3><span class="ptxt">Languages, libraries and tools, shown as chips like évia's.</span></span></span>
+    </button>
+  </div>
+</section>
+
+<section class="skills band" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2></div>
+    <div class="grid">
+      <div class="sk"><h3><i></i>Languages</h3><ul><li>Python</li><li>Swift (SwiftUI)</li><li>JavaScript, HTML, CSS</li></ul></div>
+      <div class="sk"><h3><i></i>Algorithms and data</h3><ul><li>Parsing and grammars</li><li>Edit distance, inverted indexes</li><li>BM25 information retrieval</li><li>Meta-analysis and statistics</li></ul></div>
+      <div class="sk"><h3><i></i>Engineering</h3><ul><li>REST APIs with FastAPI</li><li>Testing with pytest</li><li>Linting with ruff</li><li>CI with GitHub Actions</li></ul></div>
+      <div class="sk"><h3><i></i>Product and design</h3><ul><li>Design tokens and palettes</li><li>Mobile-first web apps</li><li>iPhone prototypes</li><li>Writing clear documentation</li></ul></div>
+    </div>
+    <p class="note">Every skill above is shown in the évia project. Add others you use, such as languages, tools or certificates.</p>
+  </div>
+</section>
+
+<section class="term band" id="terminal">
+  <div class="wrap">
+    <div>
+      <h2>Have a poke around</h2>
+      <p class="lead" style="margin:14px 0 20px">A tiny terminal written in plain JavaScript. Type <code>help</code> to see what it knows.</p>
+      <div class="gh" id="gh" aria-live="polite">
+        <h3>Live from GitHub</h3>
+        <div class="ghrow"><span><b id="ghRepos">…</b>public repos</span><span><b id="ghFollow">…</b>followers</span><span><b id="ghSince">…</b>on GitHub since</span></div>
+        <p class="ghnote" id="ghNote">Loading from the GitHub API…</p>
+      </div>
+    </div>
+    <div class="shell" id="shell">
+      <div class="bar"><i></i><i></i><i></i><span>chiara@portfolio ~</span></div>
+      <div class="out" id="out" role="log" aria-live="polite"></div>
+      <form class="line" id="cmdform" autocomplete="off"><label for="cmd">$</label><input id="cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="type help and press Enter" aria-label="Terminal command"></form>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="notes band" id="notes">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Notes and vlog</h2><p class="lead" style="margin:10px 0 0">Short write-ups and videos about what I'm building and learning.</p></div>
+    </div>
+    <div class="posts">
+      <article class="post"><video class="vid" controls preload="metadata" playsinline poster="video/evia-tour-poster.jpg"><source src="video/evia-tour.mp4" type="video/mp4">A 40-second tour of évia.</video><div class="in"><span class="kind">Vlog · 40 seconds</span><h3>A quick tour of évia</h3><p>The evidence library, a graded evidence card, the ingredient decoder, exposure analysis and the cited assistant.</p></div></article>
+      <a class="post" href="posts/graded-evidence.html"><div class="thumb ladder" aria-hidden="true"><span class="lv"><i class="f"></i><i class="f"></i><i class="x"></i><i class="x"></i></span><span class="lvl">High <b>→</b> Low</span><span class="dn">−1 risk of bias · −1 publication bias</span></div><div class="in"><span class="kind">Write-up · 4 min read</span><h3>Why I graded evidence instead of trusting averages</h3><p>The collagen example: a positive pooled effect, and why certainty still drops.</p><span class="more">Read the post →</span></div></a>
+      <a class="post" href="posts/bm25.html"><div class="thumb bm" aria-hidden="true"><span class="fx">score = Σ IDF · tf·(k₁+1) / (tf + k₁·…)</span><span class="bars"><i style="--w:92%"></i><i style="--w:61%"></i><i style="--w:34%"></i></span></div><div class="in"><span class="kind">Write-up · 5 min read · try it live</span><h3>Writing BM25 from scratch</h3><p>How search ranking works, with a small demo you can type into.</p><span class="more">Read the post →</span></div></a>
+    </div>
+    <p class="note">Videos are hosted on this site itself, with no third-party players or tracking.</p>
+  </div>
+</section>
+
+<section class="cv band" id="cv">
+  <div class="wrap">
+    <div>
+      <h2>CV</h2>
+      <p class="lead" style="margin-top:14px">A one-page summary of my education, projects and experience.</p>
+      <div class="doc">
+        <div class="paper" aria-hidden="true"></div>
+        <div><strong>Chiara_CV.pdf</strong><p style="margin:4px 0 12px;color:var(--soft);font-size:14px">To add: your CV as a PDF.</p><a class="btn" href="cv/Chiara_CV.pdf" aria-disabled="true">Download CV</a></div>
+      </div>
+    </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <p class="lead" style="margin-top:14px">Happy to talk about my projects, a course or a role.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Cmmk155"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>GitHub<small>github.com/Cmmk155</small></span></a></li>
+        <li><a href="https://www.linkedin.com/in/chiara-m%C3%BCller-von-k%C3%B6nig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9h3v10zM6.5 7.7a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7S12.5 12.7 12.5 14V19h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19z"/></svg><span>LinkedIn<small>linkedin.com/in/chiara-müller-von-könig</small></span></a></li>
+        <li><div class="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.6 7 12 11.2 18.4 7H5.6z"/></svg><span>Email<small>To add: an address for applications</small></span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2025 Chiara</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+{
+  const root=document.documentElement;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  /* screenshot carousel */
+  const s=document.getElementById('shots');
+  const step=d=>{const f=s.querySelector('figure');s.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+  /* light and dark mode */
+  const modeBtn=document.getElementById('mode');
+  const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const paint=()=>{const d=isDark();root.classList.toggle('is-dark',d);modeBtn.setAttribute('aria-pressed',d);modeBtn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+  const setTheme=t=>{root.dataset.theme=t;store.set('theme',t);paint()};
+  const saved=store.get('theme');if(saved==='dark'||saved==='light')root.dataset.theme=saved;
+  paint();
+  modeBtn.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+  /* squeezable lemons */
+  let squeezes=0;
+  const bubble=document.getElementById('bubble');
+  const lines=['Squeezed!','Fresh lemonade','Zesty','Still squeezing?','That one was sour','Lemon mode: on'];
+  let bt;
+  const squeeze=el=>{el.classList.remove('squeeze');void el.offsetWidth;el.classList.add('squeeze');squeezes++;
+    bubble.textContent=lines[(squeezes-1)%lines.length]+' · ×'+squeezes;bubble.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bubble.classList.remove('on'),1600)};
+  const lemon=document.getElementById('lemon');
+  lemon.addEventListener('click',()=>squeeze(lemon));
+  document.querySelector('.logo').addEventListener('click',e=>squeeze(e.currentTarget));
+
+  /* flip and tilt cards */
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  for(const c of document.querySelectorAll('.flip')){
+    c.addEventListener('click',()=>c.classList.toggle('on'));
+    c.addEventListener('pointermove',e=>{if(calm.matches||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  }
+
+  /* live GitHub stats */
+  const gh={repos:document.getElementById('ghRepos'),follow:document.getElementById('ghFollow'),since:document.getElementById('ghSince'),note:document.getElementById('ghNote')};
+  let ghData=null;
+  const ghFallback=()=>{gh.repos.textContent='–';gh.follow.textContent='–';gh.since.textContent='–';gh.note.textContent='Live numbers appear once the site is online. Profile: github.com/Cmmk155'};
+  fetch('https://api.github.com/users/Cmmk155').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    ghData=d;gh.repos.textContent=String(Number(d.public_repos)||0);gh.follow.textContent=String(Number(d.followers)||0);
+    gh.since.textContent=String(new Date(d.created_at).getFullYear()||'–');
+    gh.note.textContent=Number(d.public_repos)>0?'Updated live each time the page loads.':'My main project, évia, is private for now, so the public count is still low.';
+  }).catch(ghFallback);
+
+  /* mini terminal */
+  const out=document.getElementById('out'),form=document.getElementById('cmdform'),input=document.getElementById('cmd'),chips=document.getElementById('chips');
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const print=(html,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight};
+  const go=id=>{document.getElementById(id).scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
+  const cmds={
+    help:()=>'Commands:\n  about      who I am\n  projects   what I have built\n  skills     what I work with\n  evia       more about évia\n  github     live GitHub numbers\n  cv         jump to my CV\n  contact    how to reach me\n  theme      switch light or dark\n  lemon      you will see\n  clear      clear the screen',
+    about:()=>"Chiara. Heading into Computer Science.\nI like building things end to end, from the algorithm to the design.",
+    projects:()=>'1. évia  evidence-graded supplement intelligence (Python, FastAPI, SwiftUI)\n2. coming soon\nType "evia" for details, or scroll up to Projects.',
+    evia:()=>'évia reads an ingredient list and explains what published research says and how sure we can be.\nEngines: parser · resolver · evidence grading · exposure rules · BM25 assistant\n135 tests, CI on Python 3.11 to 3.13.',
+    skills:()=>'Python · Swift · JavaScript · HTML/CSS\nParsing · edit distance · BM25 · meta-analysis\nFastAPI · pytest · ruff · GitHub Actions',
+    github:()=>ghData?`public repos: ${esc(Number(ghData.public_repos)||0)}\nfollowers:    ${esc(Number(ghData.followers)||0)}\nprofile:      <a href="https://github.com/Cmmk155">github.com/Cmmk155</a>`:'GitHub numbers load once the site is online.\nprofile: <a href="https://github.com/Cmmk155">github.com/Cmmk155</a>',
+    cv:()=>{go('cv');return 'Scrolling to the CV section…'},
+    contact:()=>'LinkedIn: <a href="https://www.linkedin.com/in/chiara-m%C3%BCller-von-k%C3%B6nig">linkedin.com/in/chiara-müller-von-könig</a>\nGitHub:   <a href="https://github.com/Cmmk155">github.com/Cmmk155</a>',
+    theme:()=>{setTheme(isDark()?'light':'dark');return 'Theme: '+(isDark()?'dark':'light')},
+    lemon:()=>{squeeze(lemon);return '  .-"""-.\n /  \\|/  \\\n|  --o--  |\n \\  /|\\  /\n  `-...-\'\n squeezed ×'+squeezes},
+    sudo:()=>'Nice try.',
+    ls:()=>'about  projects  skills  evia  github  cv  contact'
+  };
+  const run=raw=>{const c=raw.trim().toLowerCase();if(!c)return;print('$ '+esc(raw.trim()),'c');
+    if(c==='clear'){out.innerHTML='';return}
+    const f=cmds[c];print(f?f():`command not found: ${esc(c)}. Try "help".`,f?'':'m')};
+  form.addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value=''});
+  for(const c of ['help','about','projects','skills','github','lemon']){const b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',()=>run(c));chips.appendChild(b)}
+  print('Welcome! Type a command, or tap one below.','m');
+  run('help');
+}
+</script>
+</body>
+</html>

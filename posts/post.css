@@ -1,0 +1,31 @@
+/* Shared style for Chiara's blog posts: same baby blue, butter yellow and ink as the home page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1c2b);--sky:light-dark(#cfe6f7,#16304a);--sky2:light-dark(#e6f2fb,#132638);--sun:#f9e39b;--sun2:light-dark(#fff6d6,#2a2a1c);--ink:light-dark(#14304a,#eaf3fb);--soft:light-dark(#46617a,#a9c0d4);--line:light-dark(#d6e4ef,#2a425a);--card:light-dark(#ffffff,#18293b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800;margin:0 0 14px}
+h2{font-size:26px;font-weight:800;margin:2em 0 .5em}
+a{color:inherit}
+p{margin:0 0 1.1em}
+.top{background:var(--sky);padding:16px max(5vw,16px)}
+.top a{font:800 18px Sora,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.top svg{width:28px;height:28px}
+.head{background:var(--sky);padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(36px,5vw,64px)}
+.head .in,.body{max-width:720px;margin:0 auto}
+.meta{color:var(--soft);font-size:15px;font-weight:500}
+.dek{font-size:19px;max-width:60ch}
+.body{padding:clamp(28px,4vw,56px) max(5vw,16px) 72px}
+.fig{background:var(--sky2);border-radius:22px;padding:22px;margin:28px 0}
+.fig figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.callout{background:var(--sun2);border-left:0;border-radius:18px;padding:16px 20px;margin:24px 0}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--sun);color:#14304a;padding:1px 6px;border-radius:6px}
+pre{background:#14304a;color:#eaf3fb;border-radius:18px;padding:18px 20px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre code{background:none;color:inherit;padding:0}
+ul,ol{padding-left:1.3em}
+li{margin-bottom:.4em}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:24px}
+.src{font-size:14px;color:var(--soft)}
+.src li{margin-bottom:.6em}
+.draft{font-size:13px;color:var(--soft);margin-top:10px}
